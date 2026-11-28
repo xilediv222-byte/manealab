@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100b20">
+<title>ManeaLab — Creează-ți maneaua</title>
+<style>
+:root{color-scheme:dark;--bg:#100b20;--panel:#1b1230;--gold:#f6c85f;--pink:#ef79bd;--muted:#b9adc9}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:radial-gradient(ellipse at 80% 0%,#422052 0,transparent 42%),var(--bg);color:#fff;min-height:100vh}
+main{width:min(920px,92%);margin:auto;padding:42px 0 64px}.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.5px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--gold),var(--pink));display:grid;place-items:center;color:#24142e;font-size:23px}
+.hero{text-align:center;padding:54px 0 30px}.eyebrow{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(38px,7vw,68px);line-height:1;margin:14px 0}.hero h1 span{color:var(--gold)}.hero p{color:var(--muted);max-width:570px;margin:0 auto;line-height:1.6}
+.panel{background:linear-gradient(145deg,#211735,#171025);border:1px solid #ffffff18;border-radius:24px;padding:24px;box-shadow:0 22px 70px #0005}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field{display:flex;flex-direction:column;gap:8px}.field.full{grid-column:1/-1}label{font-size:13px;color:#e5d9f1;font-weight:700}select,input{width:100%;padding:14px;border:1px solid #ffffff24;border-radius:12px;background:#100b20;color:white;font:inherit;outline:none}input::placeholder{color:#8f829e}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}button{border:0;border-radius:13px;padding:14px 20px;font-weight:850;font-size:14px;cursor:pointer}.primary{background:linear-gradient(100deg,var(--gold),#f09bb7);color:#25152e;flex:1}.secondary{background:#ffffff12;color:white;border:1px solid #ffffff25}.output{margin-top:20px;white-space:pre-wrap;line-height:1.75;color:#f6edf9;min-height:90px}.placeholder{color:#a99bb8}.note{font-size:12px;color:#a99bb8;line-height:1.5;margin-top:16px}.audio{margin-top:18px;padding:17px;border-radius:16px;background:#100b20;border:1px solid #ffffff18}.audio strong{display:block;margin-bottom:6px;color:var(--gold)}.audio p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}.footer{text-align:center;color:#8f829e;font-size:12px;margin-top:30px}
+@media(max-width:620px){.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.panel{padding:18px}.hero{padding-top:40px}}
+</style>
+</head>
+<body><main>
+<div class="brand"><div class="logo">♫</div><div>MANEALAB</div></div>
+<section class="hero"><div class="eyebrow">Studio de creație AI</div><h1>Fă-ți propria <span>mane(a)</span>.</h1><p>Alege vibe-ul, povestea și energia. ManeaLab îți compune versuri originale, numai bune de transformat în piesa ta.</p></section>
+<section class="panel">
+<div class="grid">
+<div class="field"><label for="style">Stil muzical</label><select id="style"><option value="de dragoste">Manea de dragoste</option><option value="de petrecere">De petrecere</option><option value="de jale">De jale</option><option value="de lux și succes">Lux și succes</option><option value="de prietenie">Despre prietenie</option></select></div>
+<div class="field"><label for="mood">Vibe</label><select id="mood"><option>romantic și melodic</option><option>vesel și dansant</option><option>melancolic și profund</option><option>încrezător și energic</option></select></div>
+<div class="field"><label for="energy">Energie</label><select id="energy"><option>medie</option><option>calmă</option><option>ridicată</option></select></div>
+<div class="field"><label for="name">Nume (opțional)</label><input id="name" maxlength="28" placeholder="Ex.: Andrei"></div>
+</div>
+<div class="actions"><button class="primary" id="make">✦ Generează versurile</button><button class="secondary" id="copy">Copiază</button></div>
+<div class="output placeholder" id="output" aria-live="polite">Versurile tale vor apărea aici…</div>
+<div class="audio"><strong>♫ Voce cântată + instrumental AI</strong><p>Generarea audio reală necesită conectarea unui motor AI de muzică și a unui server. Această funcție nu este încă activă în versiunea publicată.</p></div>
+<p class="note">Versurile generate sunt creații originale. ManeaLab este un proiect independent, în dezvoltare.</p>
+</section>
+<div class="footer">ManeaLab © 2026 · Creat pentru idei originale</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+$('make').addEventListener('click',()=>{
+ const style=$('style').value,mood=$('mood').value,energy=$('energy').value,n=$('name').value.trim();
+ const who=n? n : 'iubirea mea';
+ const verses=[
+  'În lumina serii, gândul meu te cheamă,\nOrice drum aș alege, inima te-ndeamnă.\nCând ritmul ne unește și timpul stă pe loc,\nScriem împreună povestea noastră-n foc.',
+  'Am trecut prin multe, dar n-am uitat să sper,\nCu sufletul deschis privesc din nou spre cer.\nPas cu pas, cu fruntea sus, îmi urmez cărarea,\nCă din orice zi se poate naște sărbătoarea.',
+  'Să răsune muzica, să se-aprindă seara,\nLasă grijile deoparte, azi e sărbătoarea.\nMâinile în aer, inimile bat,\nPentru clipele frumoase, tot ce am visat.'
+ ];
+ const chorus=pick([
+ 'Hai, hai, nu ne oprim,\nPână dimineață noi zâmbim.\n'+who+', cântecul e al nostru,\nBate ritmul, simte rostul!',
+ 'Of, of, inimă,\nȚine vie flacăra.\n'+who+', să știi bine,\nGândul meu se-ntoarce la tine.'
+ ]);
+ $('output').classList.remove('placeholder');
+ $('output').textContent='[Strofa 1]\n'+pick(verses)+'\n\n[Refren]\n'+chorus+'\n\n[Strofa 2]\n'+pick(verses)+'\n\n[Stil: '+style+' · '+mood+' · energie '+energy+']';
+});
+$('copy').addEventListener('click',async()=>{const t=$('output').textContent;if(!t||t.includes('vor apărea'))return;try{await navigator.clipboard.writeText(t);$('copy').textContent='Copiat ✓';setTimeout(()=>$('copy').textContent='Copiază',1600)}catch(e){$('copy').textContent='Selectează textul pentru copiere'}});
+</script></body></html>
