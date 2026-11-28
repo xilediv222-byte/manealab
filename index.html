@@ -9,44 +9,85 @@
 *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:radial-gradient(ellipse at 80% 0%,#422052 0,transparent 42%),var(--bg);color:#fff;min-height:100vh}
 main{width:min(920px,92%);margin:auto;padding:42px 0 64px}.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.5px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--gold),var(--pink));display:grid;place-items:center;color:#24142e;font-size:23px}
 .hero{text-align:center;padding:54px 0 30px}.eyebrow{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(38px,7vw,68px);line-height:1;margin:14px 0}.hero h1 span{color:var(--gold)}.hero p{color:var(--muted);max-width:570px;margin:0 auto;line-height:1.6}
-.panel{background:linear-gradient(145deg,#211735,#171025);border:1px solid #ffffff18;border-radius:24px;padding:24px;box-shadow:0 22px 70px #0005}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field{display:flex;flex-direction:column;gap:8px}.field.full{grid-column:1/-1}label{font-size:13px;color:#e5d9f1;font-weight:700}select,input{width:100%;padding:14px;border:1px solid #ffffff24;border-radius:12px;background:#100b20;color:white;font:inherit;outline:none}input::placeholder{color:#8f829e}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}button{border:0;border-radius:13px;padding:14px 20px;font-weight:850;font-size:14px;cursor:pointer}.primary{background:linear-gradient(100deg,var(--gold),#f09bb7);color:#25152e;flex:1}.secondary{background:#ffffff12;color:white;border:1px solid #ffffff25}.output{margin-top:20px;white-space:pre-wrap;line-height:1.75;color:#f6edf9;min-height:90px}.placeholder{color:#a99bb8}.note{font-size:12px;color:#a99bb8;line-height:1.5;margin-top:16px}.audio{margin-top:18px;padding:17px;border-radius:16px;background:#100b20;border:1px solid #ffffff18}.audio strong{display:block;margin-bottom:6px;color:var(--gold)}.audio p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}.footer{text-align:center;color:#8f829e;font-size:12px;margin-top:30px}
+.panel{background:linear-gradient(145deg,#211735,#171025);border:1px solid #ffffff18;border-radius:24px;padding:24px;box-shadow:0 22px 70px #0005}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field{display:flex;flex-direction:column;gap:8px}.field.full{grid-column:1/-1}label{font-size:13px;color:#e5d9f1;font-weight:700}select,input,textarea{width:100%;padding:14px;border:1px solid #ffffff24;border-radius:12px;background:#100b20;color:white;font:inherit;outline:none}textarea{min-height:190px;resize:vertical;line-height:1.6}input::placeholder,textarea::placeholder{color:#8f829e}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}button{border:0;border-radius:13px;padding:14px 20px;font-weight:850;font-size:14px;cursor:pointer}.primary{background:linear-gradient(100deg,var(--gold),#f09bb7);color:#25152e;flex:1}.secondary{background:#ffffff12;color:white;border:1px solid #ffffff25}.output{margin-top:20px;white-space:pre-wrap;line-height:1.75;color:#f6edf9;min-height:90px}.placeholder{color:#a99bb8}.audio{margin-top:20px;padding:18px;border-radius:16px;background:#100b20;border:1px solid #ffffff18}.audio strong{display:block;margin-bottom:8px;color:var(--gold)}.audio p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}.audio audio{width:100%;margin-top:14px}.status{font-size:13px;color:var(--gold);margin-top:12px;min-height:20px}.note{font-size:12px;color:#a99bb8;line-height:1.5;margin-top:16px}.footer{text-align:center;color:#8f829e;font-size:12px;margin-top:30px}
 @media(max-width:620px){.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.panel{padding:18px}.hero{padding-top:40px}}
 </style>
 </head>
 <body><main>
 <div class="brand"><div class="logo">♫</div><div>MANEALAB</div></div>
-<section class="hero"><div class="eyebrow">Studio de creație AI</div><h1>Fă-ți propria <span>mane(a)</span>.</h1><p>Alege vibe-ul, povestea și energia. ManeaLab îți compune versuri originale, numai bune de transformat în piesa ta.</p></section>
+<section class="hero"><div class="eyebrow">Studio de creație AI</div><h1>Fă-ți propria <span>mane(a)</span>.</h1><p>Alege vibe-ul, povestea și energia. Creează versuri originale și transformă-le într-o melodie cu voce cântată și acompaniament instrumental.</p></section>
 <section class="panel">
 <div class="grid">
-<div class="field"><label for="style">Stil muzical</label><select id="style"><option value="de dragoste">Manea de dragoste</option><option value="de petrecere">De petrecere</option><option value="de jale">De jale</option><option value="de lux și succes">Lux și succes</option><option value="de prietenie">Despre prietenie</option></select></div>
+<div class="field"><label for="style">Stil muzical</label><select id="style"><option value="manele de dragoste">Manea de dragoste</option><option value="manele de petrecere">De petrecere</option><option value="manele melancolice">De jale</option><option value="manele moderne cu energie">Modernă și energică</option><option value="manele despre prietenie">Despre prietenie</option></select></div>
 <div class="field"><label for="mood">Vibe</label><select id="mood"><option>romantic și melodic</option><option>vesel și dansant</option><option>melancolic și profund</option><option>încrezător și energic</option></select></div>
 <div class="field"><label for="energy">Energie</label><select id="energy"><option>medie</option><option>calmă</option><option>ridicată</option></select></div>
-<div class="field"><label for="name">Nume (opțional)</label><input id="name" maxlength="28" placeholder="Ex.: Andrei"></div>
+<div class="field"><label for="gender">Voce preferată</label><select id="gender"><option value="male">Masculină</option><option value="female">Feminină</option></select></div>
+<div class="field full"><label for="name">Nume sau dedicație (opțional)</label><input id="name" maxlength="28" placeholder="Ex.: Andrei"></div>
 </div>
-<div class="actions"><button class="primary" id="make">✦ Generează versurile</button><button class="secondary" id="copy">Copiază</button></div>
-<div class="output placeholder" id="output" aria-live="polite">Versurile tale vor apărea aici…</div>
-<div class="audio"><strong>♫ Voce cântată + instrumental AI</strong><p>Generarea audio reală necesită conectarea unui motor AI de muzică și a unui server. Această funcție nu este încă activă în versiunea publicată.</p></div>
-<p class="note">Versurile generate sunt creații originale. ManeaLab este un proiect independent, în dezvoltare.</p>
+<div class="actions"><button class="primary" id="make">✦ Generează versurile</button><button class="secondary" id="copy">Copiază versurile</button></div>
+<div class="field full" style="margin-top:18px"><label for="lyrics">Versurile melodiei (poți să le modifici)</label><textarea id="lyrics" maxlength="5000" placeholder="Generează versuri sau scrie aici propriile versuri..."></textarea></div>
+<div class="actions"><button class="primary" id="song">♫ Generează melodia AI</button></div>
+<div class="audio"><strong>♫ Melodia ta AI</strong><p id="audioHelp">După conectarea serviciului de muzică, aici vei putea asculta piesa generată cu voce și instrumental.</p><div class="status" id="status" aria-live="polite"></div><audio id="player" controls hidden></audio></div>
+<p class="note">Generarea muzicală poate consuma credite sau poate costa bani. Folosește doar versuri originale sau pentru care ai permisiune. Cheia serviciului AI trebuie păstrată în setările private ale serverului, niciodată în codul public.</p>
 </section>
 <div class="footer">ManeaLab © 2026 · Creat pentru idei originale</div>
 </main>
 <script>
 const $=id=>document.getElementById(id);
 const pick=a=>a[Math.floor(Math.random()*a.length)];
+const verses=[
+'În lumina serii, gândul meu te cheamă,\nOrice drum aș alege, inima te-ndeamnă.\nCând ritmul ne unește și timpul stă pe loc,\nScriem împreună povestea noastră-n foc.',
+'Am trecut prin multe, dar n-am uitat să sper,\nCu sufletul deschis privesc din nou spre cer.\nPas cu pas, cu fruntea sus, îmi urmez cărarea,\nCă din orice zi se poate naște sărbătoarea.',
+'Să răsune muzica, să se-aprindă seara,\nLasă grijile deoparte, azi e sărbătoarea.\nMâinile în aer, inimile bat,\nPentru clipele frumoase, tot ce am visat.'
+];
 $('make').addEventListener('click',()=>{
- const style=$('style').value,mood=$('mood').value,energy=$('energy').value,n=$('name').value.trim();
- const who=n? n : 'iubirea mea';
- const verses=[
-  'În lumina serii, gândul meu te cheamă,\nOrice drum aș alege, inima te-ndeamnă.\nCând ritmul ne unește și timpul stă pe loc,\nScriem împreună povestea noastră-n foc.',
-  'Am trecut prin multe, dar n-am uitat să sper,\nCu sufletul deschis privesc din nou spre cer.\nPas cu pas, cu fruntea sus, îmi urmez cărarea,\nCă din orice zi se poate naște sărbătoarea.',
-  'Să răsune muzica, să se-aprindă seara,\nLasă grijile deoparte, azi e sărbătoarea.\nMâinile în aer, inimile bat,\nPentru clipele frumoase, tot ce am visat.'
- ];
+ const who=$('name').value.trim()||'iubirea mea';
  const chorus=pick([
  'Hai, hai, nu ne oprim,\nPână dimineață noi zâmbim.\n'+who+', cântecul e al nostru,\nBate ritmul, simte rostul!',
  'Of, of, inimă,\nȚine vie flacăra.\n'+who+', să știi bine,\nGândul meu se-ntoarce la tine.'
  ]);
- $('output').classList.remove('placeholder');
- $('output').textContent='[Strofa 1]\n'+pick(verses)+'\n\n[Refren]\n'+chorus+'\n\n[Strofa 2]\n'+pick(verses)+'\n\n[Stil: '+style+' · '+mood+' · energie '+energy+']';
+ $('lyrics').value='[Strofa 1]\n'+pick(verses)+'\n\n[Refren]\n'+chorus+'\n\n[Strofa 2]\n'+pick(verses);
+ $('status').textContent='Versurile sunt gata. Le poți edita înainte de generarea melodiei.';
 });
-$('copy').addEventListener('click',async()=>{const t=$('output').textContent;if(!t||t.includes('vor apărea'))return;try{await navigator.clipboard.writeText(t);$('copy').textContent='Copiat ✓';setTimeout(()=>$('copy').textContent='Copiază',1600)}catch(e){$('copy').textContent='Selectează textul pentru copiere'}});
+$('copy').addEventListener('click',async()=>{
+ const t=$('lyrics').value;if(!t.trim())return;
+ try{await navigator.clipboard.writeText(t);$('copy').textContent='Copiat ✓';setTimeout(()=>$('copy').textContent='Copiază versurile',1600)}
+ catch(e){$('status').textContent='Selectează textul pentru copiere.'}
+});
+function findAudioUrl(obj){
+ if(!obj||typeof obj!=='object')return null;
+ for(const [k,v] of Object.entries(obj)){
+  if(typeof v==='string' && /^(audio_url|stream_url|download_url|url)$/i.test(k) && /^https:\/\//.test(v) && /\.(mp3|wav|m4a|aac)(\?|$)/i.test(v))return v;
+ }
+ for(const v of Object.values(obj)){const found=findAudioUrl(v);if(found)return found}
+ return null;
+}
+$('song').addEventListener('click',async()=>{
+ const lyrics=$('lyrics').value.trim();
+ if(lyrics.length<20){$('status').textContent='Adaugă mai întâi versurile (minimum 20 de caractere).';return}
+ const btn=$('song'),player=$('player');btn.disabled=true;player.hidden=true;player.removeAttribute('src');
+ $('status').textContent='Pornesc generarea melodiei...';$('audioHelp').textContent='Generarea poate dura câteva minute. Nu închide pagina.';
+ try{
+  const start=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lyrics,style:$('style').value,mood:$('mood').value,energy:$('energy').value,gender:$('gender').value})});
+  const task=await start.json();
+  if(!start.ok)throw new Error(task.error||'Nu am putut porni generarea.');
+  let done=false;
+  for(let i=0;i<90;i++){
+   await new Promise(r=>setTimeout(r,5000));
+   const response=await fetch('/api/status?id='+encodeURIComponent(task.taskId));
+   const data=await response.json();
+   if(!response.ok)throw new Error(data.error||'Nu am putut verifica melodia.');
+   const state=String(data.status||'').toLowerCase();
+   $('status').textContent=state==='streaming'?'Melodia se generează...': 'Generare în curs ('+(i+1)+'/'+90+')...';
+   const audioUrl=findAudioUrl(data);
+   if(state==='succeeded'||audioUrl){
+    if(!audioUrl)throw new Error('Melodia este gata, dar serviciul nu a returnat un link audio recunoscut.');
+    player.src=audioUrl;player.hidden=false;player.load();$('status').textContent='Melodia este gata! Apasă Play pentru a o asculta.';$('audioHelp').textContent='Piesa a fost generată cu voce și acompaniament instrumental.';done=true;break;
+   }
+   if(['failed','timeouted','cancelled'].includes(state))throw new Error(data.failed_reason||'Generarea nu a reușit. Încearcă din nou.');
+  }
+  if(!done)throw new Error('Generarea durează mai mult decât limita de așteptare. Încearcă să verifici din nou mai târziu.');
+ }catch(e){$('status').textContent=e.message;$('audioHelp').textContent='Verifică configurarea serviciului AI sau încearcă din nou.'}
+ finally{btn.disabled=false}
+});
 </script></body></html>
